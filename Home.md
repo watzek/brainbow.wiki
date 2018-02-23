@@ -1,0 +1,3 @@
+Welcome to the brainbow wiki!
+
+more info coming soon...
