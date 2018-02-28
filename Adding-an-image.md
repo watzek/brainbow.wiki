@@ -15,10 +15,11 @@ when the manifest is complete, it needs to be served from the `manifests.brainbo
 
 ### create a new page with an embedded viewer for the image
 
-the `functions.php` file includes a shortcode to create and embed the [universal viewer](https://github.com/UniversalViewer/universalviewer), an iiif image viewer, into the page. the universal viewer consumes manifest json files and generates a UI based on them. 
+there's a special "IIIF Image" template in WordPress for adding an image viewer. we can use it to display the manifest we just created.
 
-to embed a manifest file called example.json which we had already uploaded to the manifests container, we would write the following in a new page in wordpress:
-```
-[viewer uri="http://manifests.brainbow.watzek.cloud/example.json" style="height:700px;"]
-```
-the above properties are required for the viewer to render correctly (width can be set automatically). in general, you can pass options to the shortcode and it will append `data-` and render them as attributes (e.g. `rotation="0"` would render the html `data-rotation=0`). you can find more information about embed options for the viewer [here](https://github.com/UniversalViewer/universalviewer/wiki/Embedding).
+- create a new page in WordPress (_not a post!_)
+- ensure that the page has the "IIIF Image" template selected on the right side
+- in the editor box, type the full URL to the manifest you created (_and nothing else!_)
+- choose "images" (the gallery page) as the parent of the page on the right side
+
+if you follow these steps, a new page should be created that will render the universal viewer with the manifest we created. it will automatically be added to the gallery page, which lists every page that has the "IIIF image" template. Awesome!
